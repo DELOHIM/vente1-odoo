@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pharmacy_sale_form" model="ir.ui.view">
+    <field name="name">vente.sale.form</field>
+    <field name="model">vente.sale</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="customer_id"/>
+                    <field name="sale_date"/>
+                    <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                     <field name="total_cdf"/>
+
+               
+               </group>
+                <group>
+                    <field name="medicament_ids">
+                        <tree editable="bottom">
+                            <field name="barcode" widget="barcode_field" string="Code-barres"/>
+  <!-- Champ pour scanner le code-barres -->
+                            <field name="medicament_id"/>
+                            <field name="quantity"/>
+                            <field name="taux"/>
+                            
+                            <field name="sale_price"/>
+                            <field name="price_subtotal"/>
+                            <field name="sale_price_cdf"/>
+                            <field name="price_subtotal_cdf"/>
+                            
+                           
+                        </tree>
+                    </field>
+                </group>
+                 <group style="text-align:right;">
+                <button  
+                         name="%(action_pharmacy_sale_report)d"
+                            icon="fa-print"
+                            type="action"
+                            class="btn-primary"
+                            />
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+    <!-- Vue Arbre pour les Ventes -->
+
+    <record id="view_pharmacy_sale_tree" model="ir.ui.view">
+    <field name="name">vente.sale.tree</field>
+    <field name="model">vente.sale</field>
+    <field name="arch" type="xml">
+        <tree string="Pharmacy Sales" create="false">
+            <field name="name"/>
+            <field name="customer_id"/>
+            <field name="sale_date"/>
+            <field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            <!-- <field name="company_id"/> -->
+            <!-- <field name="daily_sales"/>
+            <field name="weekly_sales"/> -->
+        </tree>
+    </field>
+</record>
+
+
+    <!-- Action pour les Ventes -->
+    <record id="action_pharmacy_sale" model="ir.actions.act_window">
+        <field name="name">Ventes</field>
+        <field name="res_model">vente.sale</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Inserer une nouvelle vente
+        </p>
+    </field>
+</record>
+    
+
+
+    <!-- Vue Kanban pour les Ventes -->
+    <!-- Vue Kanban pour les ventes -->
+<record id="view_pharmacy_sale_kanban" model="ir.ui.view">
+    <field name="name">vente.sale.kanban</field>
+    <field name="model">vente.sale</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <templates>
+                <t t-name="kanban-box">
+                    <div t-attf-class="oe_kanban_global_click o_kanban_record">
+                        <div class="oe_kanban_details">
+                            <strong><field name="name"/></strong>
+                            <div><field name="total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/></div>
+                            <div><field name="sale_date" widget="datetime"/></div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+    <!-- Vue Graphique pour les Ventes -->
+   <record id="view_pharmacy_sale_graph" model="ir.ui.view">
+    <field name="name">vente.sale.graph</field>
+    <field name="model">vente.sale</field>
+    <field name="arch" type="xml">
+        <graph string="Ventes Totales" type="bar">
+            <field name="sale_date" type="dimension"/>
+            <field name="total_amount" type="measure" sum="True"/>
+        </graph>
+    </field>
+</record>
+
+
+
+   <record id="view_pharmacy_sale_pivot" model="ir.ui.view">
+    <field name="name">vente.sale.pivot</field>
+    <field name="model">vente.sale</field>
+    <field name="arch" type="xml">
+        <pivot string="Sales Overview">
+            <field name="sale_date" type="row"/>
+            <field name="medicament_ids" type="col"/>
+            <field name="total_amount" type="measure"/>
+        </pivot>
+    </field>
+</record>
+
+
+    <!-- Menu et Actions -->
+    <!-- <menuitem id="pharmacy_sale_menu" name="Sales" sequence="10"/> -->
+   
+    <!-- <record id="action_pharmacy_sale_dashboard" model="ir.actions.act_window">
+        <field name="name">Sales Dashboard</field>
+        <field name="res_model">pharmacy.sale</field>
+        <field name="view_mode">dashboard,kanban,tree,form</field>
+        <field name="view_id" ref="view_pharmacy_sale_dashboard"/>
+    </record> -->
+<record id="view_vente_client_tree" model="ir.ui.view">
+    <field name="name">vente.client.tree</field>
+    <field name="model">vente.client</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="name"/>
+            <field name="phone"/>
+           
+            <field name="adress"/>
+        </tree>
+    </field>
+</record>
+
+<!-- Vue Form -->
+<record id="view_vente_client_form" model="ir.ui.view">
+    <field name="name">vente.client.form</field>
+    <field name="model">vente.client</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="phone"/>
+                    <field name="adress"/>
+                    <field name="gender"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<!-- Action -->
+<record id="action_vente_client" model="ir.actions.act_window">
+    <field name="name">Clients</field>
+    <field name="res_model">vente.client</field>
+    <field name="view_mode">tree,form</field>
+</record>    
+    
+</odoo>

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@900&display=swap');
+
+body {
+    font-family: 'Inconsolata', monospace;
+    font-size: 20px;
+    font-weight: 900;
+    color: #000000;
+}
+
+.my_container {
+    width: 100%;
+    padding: 0 10px;
+    font-weight: 900;
+    color: #000000;
+}
+
+.company_logo {
+    width: 30%;
+    margin: 0 auto;
+}
+
+.company_details {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+.separator_line {
+    text-align: center;
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.my_section {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.detail_section, .date_section {
+    width: 45%;
+}
+
+.table {
+    width: 90%;
+    margin: 10px auto;
+    font-size: 20px;
+}
+
+.my_table {
+    width: 90%;
+    margin: 10px auto;
+}

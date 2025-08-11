@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <record id="module_category_pharmacy" model="ir.module.category">
+        <field name="name">Pharmacy</field>
+        <field name="sequence">10</field> <!-- Modifier la séquence si nécessaire -->
+    </record>
+
+    <!-- Groupes d'utilisateurs pour Pharmacy -->
+    <record id="group_pharmacy_manager" model="res.groups">
+        <field name="name">Pharmacy Manager</field>
+        <field name="category_id" ref="module_category_pharmacy"/>
+    </record>
+
+    <record id="group_pharmacy_user" model="res.groups">
+        <field name="name">Pharmacy User</field>
+        <field name="category_id" ref="module_category_pharmacy"/>
+    </record>
+
+    <record id="access_pharmacy_medicament_manager" model="ir.model.access">
+        <field name="name">vente.medicament manager access</field>
+        <field name="model_id" ref="model_vente_medicament"/>
+        <field name="group_id" ref="group_pharmacy_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_pharmacy_medicament_user" model="ir.model.access">
+        <field name="name">vente.medicament user access</field>
+        <field name="model_id" ref="model_vente_medicament"/>
+        <field name="group_id" ref="group_pharmacy_user"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <record id="access_pharmacy_medicament_manager" model="ir.model.access">
+        <field name="name">vente.client manager access</field>
+        <field name="model_id" ref="model_vente_client"/>
+        <field name="group_id" ref="group_pharmacy_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_pharmacy_medicament_user" model="ir.model.access">
+        <field name="name">vente.client user access</field>
+        <field name="model_id" ref="model_vente_client"/>
+        <field name="group_id" ref="group_pharmacy_user"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="access_pharmacy_purchase_manager" model="ir.model.access">
+        <field name="name">vente.purchase manager access</field>
+        <field name="model_id" ref="model_vente_purchase"/>
+        <field name="group_id" ref="group_pharmacy_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <record id="access_pharmacy_sale_manager" model="ir.model.access">
+        <field name="name">vente.sale manager access</field>
+        <field name="model_id" ref="model_vente_sale"/>
+        <field name="group_id" ref="group_pharmacy_manager"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    
+    <!-- ACL pour pharmacy.sale -->
+    <record id="access_pharmacy_sale_user" model="ir.model.access">
+        <field name="name">vente.sale access</field>
+        <field name="model_id" ref="model_vente_sale"/>
+        <field name="group_id" ref="base.group_user"/> <!-- accès utilisateur régulier -->
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+     <record id="access_pharmacy_purchase_user" model="ir.model.access">
+        <field name="name">vente.purchase access</field>
+        <field name="model_id" ref="model_vente_purchase"/>
+        <field name="group_id" ref="base.group_user"/> <!-- accès utilisateur régulier -->
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- ACL pour pharmacy.sale.line -->
+    <record id="access_pharmacy_purchase_line_user" model="ir.model.access">
+        <field name="name">vente.purchase.line access</field>
+        <field name="model_id" ref="model_vente_purchase_line"/>
+        <field name="group_id" ref="base.group_user"/> <!-- accès utilisateur régulier -->
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="access_pharmacy_sale_line_user" model="ir.model.access">
+        <field name="name">vente.sale.line access</field>
+        <field name="model_id" ref="model_vente_sale_line"/>
+        <field name="group_id" ref="base.group_user"/> <!-- accès utilisateur régulier -->
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+
+    <!-- ACL pour pharmacy.medicament -->
+    <!-- <record id="access_pharmacy_medicament_user" model="ir.model.access">
+        <field name="name">vente.medicament access</field>
+        <field name="model_id" ref="model_pharmacy_medicament"/>
+        <field name="group_id" ref="base.group_user"/> <! accès utilisateur régulier -->
+        <!-- <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record> 
+</odoo> -->
+
+</odoo>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_pharmacy_sale_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <link rel="stylesheet" href="/vente1/static/src/css/pharma.css"/>
+
+                <center class="thermal-report-page">
+                    <div class="my_container">
+                        <!-- Section du logo -->
+                        <div class="salon_info">
+    <!-- <center>
+        <img t-if="o.company_id.logo" t-att-src="'data:image/png;base64,%s' % o.company_id.logo.decode('utf-8')" 
+             style="max-width: 100px; max-height: 100px;"/>
+    </center> -->
+    <h3 style="margin: 0; text-align: center;">MARTINY COSMETICS </h3>
+    <h3 style="margin: 0; text-align: center;">LUXURY SKINCARE</h3>
+    <p style="margin: 0; text-align: center;">RCCM : KNG/RCCM/19-A-00200</p>
+    <p style="margin: 0; text-align: center;">ID-NAT : 01-F4300-N73364W</p>
+    <p style="margin: 0; text-align: center;">IMPOT : A1902007D</p>
+    <p style="margin: 0; text-align: center;">160, Avenue BULA</p>
+    <p style="margin: 0; text-align: center;">Q/ADOULA, C/BANDALUNGWA, Kinshasa/RDC</p>
+    <p style="margin: 0; text-align: center;">Tel : +243834887956</p>
+    <p style="margin: 0; text-align: center;">Du lundi au samedi</p>
+    <p style="margin: 0; text-align: center;">Ouverture 08h00/Fermeture 18h30</p>
+</div>
+
+                  <div class="separator_line">--------------------------------------------------------------</div>
+
+                        <!-- Détails de la vente -->
+                        <div class="my_section">
+                            <div class="detail_section">
+                                <b>REFERENCE : <t t-esc="o.name"/></b>
+                                <!-- <br/>Client : <t t-esc="o.customer_id"/> -->
+                                <br/>Date : <t t-esc="o.sale_date"/>
+                            </div>
+                            <!-- <div class="date_section">
+                                <br/>Heure : <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%H:%M')"/>
+                            </div> -->
+                        </div>
+
+                        <div class="separator_line">--------------------------------------------------------------</div>
+
+                        <!-- Tableau des produits -->
+                        <table class="table my_product_table" style="width: 100%;">
+
+                            <thead>
+                                <tr>
+                                    <td><b>ARTICLE</b></td>
+                                    <td><b>QTE</b></td>
+                                    <td><b>P.U</b></td>
+                                    <td><b>P.T</b></td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.medicament_ids" t-as="line">
+                                    <td><t t-esc="line.medicament_id.name"/></td>
+                                    <td><t t-esc="line.quantity"/></td>
+                                    <td><t t-esc="line.sale_price_cdf"/> FC</td>
+                                    <td><t t-esc="line.price_subtotal_cdf"/> FC</td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="separator_line">--------------------------------------------------------------</div>
+
+                        <!-- Section Total -->
+                        <center style="width:90%;">
+                            <table class="my_table">
+                                <tbody>
+                                    <tr>
+                                        <td><b>Total</b></td>
+                                        <td>:</td>
+                                        <td><t t-esc="o.total_cdf"/> FC</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </center>
+
+                        <div class="separator_line">--------------------------------------------------------------</div>
+
+                        <!-- Message de remerciement -->
+                        <center>Merci pour votre achat !</center>
+                    </div>
+                </center>
+            </t>
+        </t>
+    </template>
+</odoo>

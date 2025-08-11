@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="pharmacy_medicament_action" model="ir.actions.act_window">
+    <field name="name">Articles</field>
+    <field name="res_model">vente.medicament</field>
+    <field name="view_mode">kanban,tree,form,graph</field>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Inserer un nouvel Article
+        </p>
+    </field>
+</record>
+
+  <record id="view_pharmacy_medicament_form" model="ir.ui.view">
+        <field name="name">vente.medicament.form</field>
+        <field name="model">vente.medicament</field>
+        <field name="arch" type="xml">
+            <form string="Medicament">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <!-- <field name="price"/> -->
+                        <field name="sale_price"/>
+                        <field name="stock"/>
+                        <field name="barcode"/>  <!-- Champ code-barres ajouté -->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pharmacy_medicament_tree" model="ir.ui.view">
+        <field name="name">vente.medicament.tree</field>
+        <field name="model">vente.medicament</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="sale_price"/>
+                <field name="stock"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pharmacy_medicament_kanban" model="ir.ui.view">
+    <field name="name">vente.medicament.kanban</field>
+    <field name="model">vente.medicament</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <field name="name"/>
+            <field name="stock"/>
+            <templates>
+                <t t-name="kanban-box">
+                    <div t-attf-class="oe_kanban_color_{{kanban_getcolor(stock)}}" class="oe_kanban_card">
+                        <strong><field name="name"/></strong>
+                        <div><field name="stock"/> en stock</div>
+                        <div>Prix: <field name="sale_price"/></div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+   <record id="view_pharmacy_medicament_combined_graph" model="ir.ui.view">
+    <field name="name">vente.medicament.combined.graph</field>
+    <field name="model">vente.medicament</field>
+    <field name="arch" type="xml">
+        <graph string="Etat de Stock et Ventes Totales par Medicament" type="bar">
+            <field name="name" type="row"/>
+            <field name="stock" type="measure" string="Stock"/>
+            <field name="total_sales_amount" type="measure" string="Total Sales"/>
+        </graph>
+    </field>
+</record>
+
+
+    
+</odoo>
+
+
+
+
+   
+
+    
+

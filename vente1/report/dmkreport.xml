@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="action_pharmacy_sale_report" model="ir.actions.report">
+            <field name="name">IMPRIMER FACTURE</field>
+            <field name="model">vente.sale</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">vente1.report_pharmacy_sale_template</field>
+            <field name="report_file">vente1.report_pharmacy_sale_template</field>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="paperformat_thermal_paper"/>
+        </record>
+    </data>
+</odoo>

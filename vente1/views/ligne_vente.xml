@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <record id="pharmacy_medicament_analyse" model="ir.actions.act_window">
+        <field name="name">Analyse vente</field>
+        <field name="res_model">vente.sale.line</field>
+        <field name="view_mode">tree,graph,pivot</field>
+        <field name="help" type="html">
+             <p class="o_view_nocontent_smiling_face">
+                
+            </p>
+        </field>
+    </record>
+
+    <!-- Vue Graphique pour 'pharmacy.sale.line' -->
+    <record id="view_pharmacy_sale_line_graph" model="ir.ui.view">
+        <field name="name">vente.sale.line.graph</field>
+        <field name="model">vente.sale.line</field>
+        <field name="arch" type="xml">
+            <graph string="Sales and Profits" type="bar">
+                <field name="price_subtotal" type="measure"/>
+                <!-- <field name="profit" type="measure"/> -->
+                <field name="medicament_id" type="row"/>
+                <!-- <field name="sale_id.sale_date" type="row"/> -->
+            </graph>
+        </field>
+    </record>
+    <record id="view_pharmacy_sale_pivot" model="ir.ui.view">
+    <field name="name">vente.sale.line.pivot</field>
+    <field name="model">vente.sale.line</field>
+    <field name="arch" type="xml">
+        <pivot string="Sales Overview">
+            <field name="price_subtotal" type="measure"/>
+                <!-- <field name="profit" type="measure"/> -->
+                <field name="medicament_id" type="row"/>
+        </pivot>
+    </field>
+</record>
+ <record id="view_pharmacy_medicament_tree" model="ir.ui.view">
+        <field name="name">vente.sale.line.tree</field>
+        <field name="model">vente.sale.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="quantity"/>
+                <field name="taux"/>
+                <field name="sale_price"/>
+                <field name="sale_price_cdf"/>
+                
+            </tree>
+        </field>
+    </record>
+
+</odoo>

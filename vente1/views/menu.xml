@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo> 
+    <menuitem id="root_menu" name="Ventes"
+    web_icon="vente1,static/description/icon.png" />
+    <menuitem id="medicament_menu" name="Articles" parent="root_menu" action="pharmacy_medicament_action" sequence="10"/>
+    <!-- <menuitem id="agent_menu" name="Agents" parent="root_menu" /> -->
+   <menuitem id="vente_menu" name="Ventes" parent="root_menu" action="action_pharmacy_sale" sequence="10"/>
+    <menuitem id="achat_menu" name="Achats" parent="root_menu" action="achat_action" sequence="10"/>
+     <!-- <menuitem id="pharmacy_sale_dashboard_menu" name="Dashboard" action="view_pharmacy_sale_pivot" parent="root_menu" sequence="1"/> -->
+      <menuitem id="action_vente_client_menu" name="Clients"
+          parent="root_menu" action="action_vente_client"/>
+    <menuitem id="pharmacy_medicament_analyse_menu" name="Analyses des ventes"
+          parent="root_menu" action="pharmacy_medicament_analyse"/>
+
+
+</odoo>
+
+

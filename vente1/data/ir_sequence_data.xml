@@ -1,0 +1,27 @@
+﻿<odoo>
+    <record id="seq_pharmacy_sale" model="ir.sequence">
+        <field name="name">Pharmacy Sale Sequence</field>
+        <field name="code">vente.sale</field>
+        <field name="padding">4</field> <!-- Permet d'ajouter des zéros devant -->
+        <field name="number_next">1</field> <!-- Début de la séquence -->
+        <field name="number_increment">1</field> <!-- Incrémenter de 1 à chaque fois -->
+    </record>
+    <data noupdate="1">
+        <record id="paperformat_thermal_paper" model="report.paperformat">
+            <field name="name">Papier thermique</field>
+            <field name="default" eval="True"/>
+            <field name="format">custom</field>
+            <field name="page_height">300</field>
+            <field name="page_width">90</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">1</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">0</field>
+            <field name="margin_right">0</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">35</field>
+            <field name="dpi">96</field>
+        </record>
+    </data>
+
+</odoo>
